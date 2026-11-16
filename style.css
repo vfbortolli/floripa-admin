@@ -543,6 +543,17 @@ button.person-toggle:focus-visible { outline-offset: -2px; }
 /* Diálogo de reserva */
 dialog { border: 0; border-radius: 16px; padding: 0; width: min(560px, calc(100% - 24px)); box-shadow: 0 20px 50px rgba(16, 24, 40, .25); color: var(--text); }
 dialog::backdrop { background: rgba(16, 24, 40, .45); }
+.overdue-memberships-notice:not(:empty) {
+  margin: 12px 20px; padding: 10px 12px; border: 1px solid #e6c46b;
+  border-radius: 10px; background: #fff4d6; color: #664d03;
+}
+.overdue-memberships-content { padding: 22px; }
+.overdue-memberships-content h2 { margin: 0 0 8px; font-size: 20px; }
+.overdue-memberships-table-wrap { overflow-x: auto; max-height: 45vh; overflow-y: auto; }
+.overdue-memberships-table-wrap table { width: 100%; border-collapse: collapse; }
+.overdue-memberships-table-wrap th, .overdue-memberships-table-wrap td {
+  padding: 8px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--border);
+}
 #res-form { padding: 22px; }
 #res-form h2 { margin: 0 0 14px; font-size: 20px; }
 #res-form h3 { margin: 14px 0 6px; font-size: 14px; }
@@ -562,6 +573,7 @@ dialog::backdrop { background: rgba(16, 24, 40, .45); }
 .dialog-actions { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
 .grow { flex: 1; }
 @media (max-width: 760px) {
+  .overdue-memberships-content { padding: 18px; }
   .whatsapp-dialog-content { padding: 18px; }
   .whatsapp-targets { flex-direction: column; }
   .whatsapp-link { text-align: center; }

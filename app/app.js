@@ -15,8 +15,10 @@ import {
 } from "./modules/finance.js";
 import { renderNav } from "./modules/nav.js";
 import { reservableRooms } from "./modules/utils.js";
+import { checkOverdueMemberships, setupOverdueMemberships } from "./modules/overdue-memberships.js";
 
 const db = createDbClient();
+let initVersion = 0;
 
 // Router object que centraliza todas as funções de navegação/view
 const router = {
@@ -32,16 +34,21 @@ const router = {
 };
 
 async function init() {
+  const version = ++initVersion;
+  if ($("overdue-memberships-dialog").open) $("overdue-memberships-dialog").close();
+  say("overdue-memberships-notice", "");
   setState("me", null);
   setState("people", []);
   setState("rates", {});
   setState("myReservationIds", new Set());
 
   const { data: { session } } = await db.auth.getSession();
+  if (version !== initVersion) return;
   if (!session) return showLogin();
 
   const email = session.user.email.toLowerCase();
   const { data, error } = await db.from("allowed_users").select("*").eq("email", email).maybeSingle();
+  if (version !== initVersion) return;
   
   if (error || !data) {
     $("denied-email").textContent = email;
@@ -59,6 +66,7 @@ async function init() {
     db.rpc("list_people"),
     db.rpc("get_rates"),
   ]);
+  if (version !== initVersion) return;
 
   setState("spaces", sp || []);
   setState("families", fam || []);
@@ -84,6 +92,9 @@ async function init() {
   setupAgendaListeners();
   setupBillingListeners();
   setupFinanceListeners();
+  setupOverdueMemberships();
+  checkOverdueMemberships(db, session.user.id, data.family_id,
+    () => version === initVersion && state.me?.email === email);
 }
 
 // Event listeners do formulário de backup
@@ -119,7 +130,10 @@ $("btn-logout-denied").onclick = () => logout(db);
 // Watch de mudanças de autenticação
 db.auth.onAuthStateChange((event, session) => {
   if (event === "SIGNED_IN" && session && state.me?.email !== session.user.email.toLowerCase()) init();
-  if (event === "SIGNED_OUT") location.reload();
+  if (event === "SIGNED_OUT") {
+    initVersion++;
+    location.reload();
+  }
 });
 
 // Inicializa a aplicação

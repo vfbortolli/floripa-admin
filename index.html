@@ -31,6 +31,7 @@
       <h1><img class="brand-icon" src="casa-dos-paulistas.png" alt=""> Casa dos Paulistas</h1>
       <span><span id="who"></span> <button id="btn-logout" class="link">Sair</button></span>
     </header>
+    <p id="overdue-memberships-notice" class="overdue-memberships-notice" role="status" aria-live="polite"></p>
     <div class="layout">
       <nav id="spaces"></nav>
       <main id="people" class="hidden">
@@ -402,6 +403,25 @@
       </main>
     </div>
   </div>
+
+  <dialog id="overdue-memberships-dialog" aria-labelledby="overdue-memberships-title">
+    <div class="overdue-memberships-content">
+      <h2 id="overdue-memberships-title">Mensalidades em atraso</h2>
+      <p>Há mensalidades em aberto da sua família referentes a meses anteriores.</p>
+      <p id="overdue-memberships-incomplete" class="msg"></p>
+      <div class="overdue-memberships-table-wrap">
+        <table>
+          <thead><tr><th scope="col">Mês</th><th scope="col">Previsto</th><th scope="col">Recebido</th><th scope="col">Em aberto</th></tr></thead>
+          <tbody id="overdue-memberships-list"></tbody>
+        </table>
+      </div>
+      <p id="overdue-memberships-total" class="total"></p>
+      <div class="dialog-actions">
+        <span class="grow"></span>
+        <button type="button" id="overdue-memberships-close" class="secondary" autofocus>Fechar</button>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="res-dialog">
     <form id="res-form">
